@@ -1,7 +1,7 @@
 param(
     [string]$Version = "1.0.0",
     [string]$Configuration = "Release",
-    [string]$RepoUrl = "https://github.com/your-org/FTK-TargetEntityFilter"
+    [string]$RepoUrl = "https://github.com/down1982/FTK-TargetEntityFilter"
 )
 
 $ErrorActionPreference = "Stop"
