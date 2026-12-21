@@ -1,0 +1,30 @@
+name: Bug Report / 问题反馈
+description: Report a bug or visual leak / 报告 Bug 或兼容问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Sanitization Notice / 脱敏提示**: Please avoid naming or describing specific sensitive creatures/triggers. Use abstract labels like `TargetEntity` or `Category-LR01`.
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Installed Variant / 安装模式
+      options:
+        - Single-Player Spawn Replacement / 单人刷怪池替换
+        - Co-op Visual Safety Net / 联机纯视觉安全网
+        - Custom Variant / 自定义变体
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: Describe game mode, scene (overworld/combat/dungeon), and behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: BepInEx Log Snippet / BepInEx 日志片段
+      description: Paste relevant sanitized lines from BepInEx/LogOutput.log

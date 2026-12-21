@@ -1,0 +1,27 @@
+name: Nexus Feedback Sync (Stage C Scaffold)
+
+on:
+  workflow_dispatch:
+  # Uncomment schedule once NEXUS_* secrets are configured:
+  # schedule:
+  #   - cron: "0 */12 * * *"
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Nexus feedback sync scaffold
+        shell: pwsh
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+          NEXUS_GAME: ${{ secrets.NEXUS_GAME }}
+          NEXUS_MOD_ID: ${{ secrets.NEXUS_MOD_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: ./packaging/scripts/nexus-feedback-sync.ps1 -DryRun

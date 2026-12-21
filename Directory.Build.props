@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <ModVersion Condition="'$(ModVersion)' == ''">1.0.0</ModVersion>
+    <Version>$(ModVersion)</Version>
+    <LangVersion>7.3</LangVersion>
+    <Deterministic>true</Deterministic>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json
+    </RestoreAdditionalProjectSources>
+
+    <!-- Default Steam installation directory (override via Directory.Build.props.user or -p:GameDir=...) -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\For The King</GameDir>
+    <ManagedDir>$(GameDir)\FTK_Data\Managed</ManagedDir>
+    <BepInExCoreDir>$(GameDir)\BepInEx\core</BepInExCoreDir>
+    <PluginDeployDir>$(GameDir)\BepInEx\plugins\FTKTargetEntityFilter</PluginDeployDir>
+    <BepInExConfigDir>$(GameDir)\BepInEx\config</BepInExConfigDir>
+  </PropertyGroup>
+
+  <Import Project="Directory.Build.props.user" Condition="Exists('Directory.Build.props.user')" />
+</Project>

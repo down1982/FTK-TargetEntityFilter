@@ -1,0 +1,7 @@
+<fomod>
+  <Name>FTK Target Entity Filter (Accessibility Mod)</Name>
+  <Author>Open Mod Contributors</Author>
+  <Version>1.0.0</Version>
+  <Website>https://github.com/your-org/FTK-TargetEntityFilter</Website>
+  <Description>Zero-contact bilingual BepInEx 5 accessibility mod for For The King (1st game). Choose Single-Player Spawn Replacement or Co-op Visual Safety Net during installation.</Description>
+</fomod>

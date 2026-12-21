@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+dist/
+*.user
+Directory.Build.props.user
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.suo
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+
+# Never commit copyrighted game assemblies or local BepInEx logs
+Managed/
+BepInEx/
+*.log
+*.dll
+!libs/*.dll

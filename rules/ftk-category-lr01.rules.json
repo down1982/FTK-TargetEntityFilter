@@ -1,0 +1,59 @@
+{
+    "schemaVersion":  1,
+    "gameId":  "for-the-king-1",
+    "categoryCode":  "Category-LR01",
+    "coreEnemyIds":  [
+                         "snakeDesertA",
+                         "snakeDesertB",
+                         "snakeJungleA",
+                         "snakeJungleB",
+                         "snakeJungleC"
+                     ],
+    "hybridEnemyIds":  [
+                           "bossCockatrice",
+                           "cockatriceA",
+                           "cockatriceB",
+                           "cockatriceC"
+                       ],
+    "themedHumanoidIds":  [
+                              "warriorE",
+                              "warriorE02"
+                          ],
+    "coreAssetPrefixes":  [
+                              "enBananaSnake",
+                              "enBaseySnake",
+                              "enBaseySnakeAvatar",
+                              "enDesertSnakeA",
+                              "enDesertSnakeB",
+                              "enJungleSnakeA",
+                              "enJungleSnakeB",
+                              "enJungleSnakeC",
+                              "enSnake_Basey",
+                              "enSnakeDesertA",
+                              "enSnakeDesertB",
+                              "enSnakeEntangle",
+                              "enSnakeJungleA",
+                              "enSnakeJungleB",
+                              "enSnakeJungleC",
+                              "EntangleSnake",
+                              "fxFollowEntangleSnake",
+                              "fxSnakePosion"
+                          ],
+    "hybridAssetPrefixes":  [
+                                "baseyCockatrice",
+                                "enBaseyCockatrice",
+                                "enBaseyCockatriceAvatar",
+                                "enBaseyCockatriceBoss",
+                                "enBaseyCockatriceSmall",
+                                "enBossCockatrice",
+                                "enCockatrice",
+                                "enCockatriceA_minion",
+                                "enCockatriceB_boss",
+                                "enCockatriceC",
+                                "portraitCockatriceBaby"
+                            ],
+    "hybridTalkingHeadIds":  [
+                                 "Cockatrice",
+                                 "cockatriceBaby"
+                             ]
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>FTK Target Entity Filter</moduleName>
+  <requiredInstallFiles>
+    <folder source="Core" destination="BepInEx/plugins/FTKTargetEntityFilter" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Select Protection Mode / 选择过滤模式">
+      <optionalFileGroups order="Explicit">
+        <group name="Playstyle Preset / 游玩模式预设" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Single-Player Spawn Replacement (Recommended) / 单人刷怪池替换（推荐）">
+              <description>Directly replaces Core TargetEntity spawns across overworld, crews, dungeons, and loaded saves with normal same-biome enemies, while keeping the 3D/2D visual safety net active. / 直接将核心目标实体替换为同区域同等级的正常敌人（覆盖大地图、随从、地牢与旧存档），同时保留 3D/2D 视觉安全网兜底。</description>
+              <files>
+                <folder source="VariantSpawn" destination="BepInEx/plugins/FTKTargetEntityFilter" priority="5" />
+                <folder source="Presets/singleplayer-spawn-replace" destination="BepInEx/config" priority="10" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Co-op Safe Visual Safety Net / 联机纯视觉安全网">
+              <description>100% multiplayer sync-safe. Leaves spawn pools untouched and replaces TargetEntity 3D models with soft translucent geometric placeholders and 2D portraits with unknown icons. / 100% 联机安全，不改动刷怪池，纯客户端将 3D 模型替换为半透明几何占位体、2D 头像替换为未知图标。</description>
+              <files>
+                <folder source="Presets/coop-visual-only" destination="BepInEx/config" priority="10" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Strict All-Groups Protection / 严格全分组保护">
+              <description>Enables spawn replacement and visual safety net for Core group plus Extended Group A (hybrid variants &amp; dialogue portraits) and Extended Group B (themed humanoid units). / 同时对核心目标组、扩展组 A（混合型变体及对话头像）与扩展组 B（主题装备人形单位）启用替换与视觉兜底。</description>
+              <files>
+                <folder source="VariantSpawn" destination="BepInEx/plugins/FTKTargetEntityFilter" priority="5" />
+                <folder source="Presets/strict-all-groups" destination="BepInEx/config" priority="10" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

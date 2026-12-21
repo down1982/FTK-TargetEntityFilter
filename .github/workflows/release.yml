@@ -1,0 +1,38 @@
+name: Release — Bilingual Notes & BBCode
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify locales and sanitization
+        shell: pwsh
+        run: ./packaging/scripts/verify-locales.ps1
+
+      - name: Generate bilingual Nexus BBCode & release artifacts
+        shell: pwsh
+        run: |
+          $ver = if ("${{ github.event.inputs.version }}" -ne "") { "${{ github.event.inputs.version }}" } else { "${{ github.ref_name }}".TrimStart("v") }
+          ./packaging/scripts/package-release.ps1 -Version $ver -RepoUrl "${{ github.server_url }}/${{ github.repository }}"
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle
+          path: dist/

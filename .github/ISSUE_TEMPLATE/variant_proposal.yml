@@ -1,0 +1,20 @@
+name: Variant Proposal / 新变体或理念提案
+description: Propose a new preset or modular variant / 提议新的预设方案或独立变体模块
+labels: ["variant"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Divergence Level / 分叉层级
+      options:
+        - Lightweight Preset (variants/presets + FOMOD) / 轻度预设
+        - Heavy Module (variants/modules) / 重度独立模块
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Design Goal / 设计目标
+      description: Explain how this variant differs from default presets while staying compatible with core/.
+    validations:
+      required: true

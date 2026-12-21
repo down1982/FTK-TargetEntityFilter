@@ -1,0 +1,17 @@
+name: Translation Update / 多语言补充与校对
+description: Improve en-US/zh-CN or add a new locale / 改进中英文翻译或新增语种
+labels: ["i18n"]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Target Locale Code / 目标语言代码
+      placeholder: e.g. zh-CN, en-US, ja-JP
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / 修改说明
+    validations:
+      required: true
