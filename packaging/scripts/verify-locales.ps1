@@ -122,13 +122,13 @@ if (Test-Path $rulesDir) {
 if ($guardedTokens.Count -gt 0) {
     $scanExts = @(".cs", ".md", ".json", ".xml", ".tmpl", ".yml", ".yaml")
     $publicFiles = Get-ChildItem $RepoRoot -Recurse -File | Where-Object {
-        $rel = $_.FullName.Substring($RepoRoot.Length + 1)
+        $rel = ($_.FullName.Substring($RepoRoot.Length + 1)) -replace '\\', '/'
         ($scanExts -contains $_.Extension.ToLowerInvariant()) -and
-        ($rel -notlike "rules\*") -and
-        ($rel -notlike ".git\*") -and
-        ($rel -notlike "*\bin\*") -and
-        ($rel -notlike "*\obj\*") -and
-        ($rel -notlike "dist\*")
+        ($rel -notlike "rules/*") -and
+        ($rel -notlike ".git/*") -and
+        ($rel -notlike "*/bin/*") -and
+        ($rel -notlike "*/obj/*") -and
+        ($rel -notlike "dist/*")
     }
 
     $leakCount = 0
