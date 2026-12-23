@@ -20,12 +20,12 @@
 2. **方式 A — Vortex / Mod Organizer 2（推荐）**：导入 `FTKTargetEntityFilter-v1.0.0-FOMOD.zip`，在向导中选择“单人刷怪池替换”或“联机纯视觉安全网”即可。
 3. **方式 B — 手动安装**：直接将 `FTKTargetEntityFilter-v1.0.0-Standalone.zip` 解压覆盖至游戏根目录。
 
-## 验证与无接触测试
-1. 启动游戏进入主菜单后，查看 `BepInEx/LogOutput.log` 中出现 `FTK Target Entity Filter` 加载成功日志。
-2. **不遭遇目标实体的安全测试方法**：
-   - 打开 `BepInEx/config/com.eyelocal.ftk.targetentityfilter.cfg`（不含任何敏感 ID）。
-   - 临时设置 `CustomTestReplaceEnemyIds = skellyA,banditA` 可测试刷怪池替换为其他正常敌人；或临时设置 `CustomTestVisualEnemyIds = banditA` 可测试 3D 几何占位体与 2D 头像替换。
-   - 验证完成后清空对应测试项即可。
+## 2 步实机测试（v1.1.0，免改配置免重启）
+1. 启动《为了吾王》并加载任意存档（或新开一局）。
+2. 按 **`F8`** 打开极简测试面板（或直接按 **`F9`**）：可一键开关**全敌视觉与头像测试**、实时切换占位体形状（`Capsule` / `Cube` / `Sphere` / `Cylinder`），并查看实时脱敏计数（刷怪/视觉/头像替换次数）。
+3. 再按一次 **`F9`** 立即恢复原貌。若手动修改了 `.cfg`，按 **`F10`** 即可热重载生效。
+
+*（进阶）* 也可在 `BepInEx/config/com.eyelocal.ftk.targetentityfilter.cfg` 中设置 `CustomTestVisualEnemyIds = *` 或 `CustomTestReplaceEnemyIds = skellyA,banditA`。
 
 ## 本地构建与打包
 ```powershell

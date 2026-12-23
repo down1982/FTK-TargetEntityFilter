@@ -43,11 +43,13 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
                 }
 
                 replacementId = chosen;
+                string label = _rules.GetSanitizedLabel(cleanOrig);
+                Plugin.Telemetry?.RecordSpawnReplace(label, chosen);
                 if (_config.VerboseLogging.Value && Plugin.L10n != null)
                 {
                     Plugin.Log?.LogInfo(Plugin.L10n.Format(
                         "log.variant.spawn.replaced",
-                        _rules.GetSanitizedLabel(cleanOrig),
+                        label,
                         chosen));
                 }
                 return true;

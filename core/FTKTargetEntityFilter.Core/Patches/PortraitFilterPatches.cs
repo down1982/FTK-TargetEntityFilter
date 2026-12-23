@@ -49,6 +49,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                     Plugin.Rules.ShouldFilterVisual(_ec.m_ID))
                 {
                     Plugin.PortraitService?.FillTargetTexture(_texture);
+                    Plugin.Telemetry?.RecordPortraitReplace("Snapshot(EnemyCombat)");
                     return false;
                 }
             }
@@ -91,6 +92,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                 if (Plugin.VisualStrategy.IsAvatarFiltered(_avatar))
                 {
                     Plugin.PortraitService?.FillTargetTexture(_texture);
+                    Plugin.Telemetry?.RecordPortraitReplace("Snapshot(Avatar)");
                     return false;
                 }
             }
@@ -141,6 +143,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                     ___m_Portrait.m_RawImage != null)
                 {
                     ___m_Portrait.m_RawImage.texture = Plugin.PortraitService.GetPlaceholderTexture();
+                    Plugin.Telemetry?.RecordPortraitReplace("EncounterCard");
                 }
             }
             catch (Exception ex)
@@ -168,6 +171,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                 if (Plugin.Rules.ShouldFilterVisual(_ed.m_EnemyType) || Plugin.Rules.ShouldFilterVisual(_ed.m_Type))
                 {
                     _enemyPortraitTexture = Plugin.PortraitService.GetPlaceholderTexture();
+                    Plugin.Telemetry?.RecordPortraitReplace("EnemyHud.Show");
                 }
             }
             catch (Exception ex)
@@ -197,6 +201,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                 if (Plugin.Rules.ShouldFilterVisual(ed.m_EnemyType) || Plugin.Rules.ShouldFilterVisual(ed.m_Type))
                 {
                     _enemyPortraitTexture = Plugin.PortraitService.GetPlaceholderTexture();
+                    Plugin.Telemetry?.RecordPortraitReplace("EnemyHud.Assign");
                 }
             }
             catch (Exception ex)
@@ -238,6 +243,7 @@ namespace FTKTargetEntityFilter.Core.Patches
                 if (Plugin.Rules.ShouldFilterTalkingHead(_ID.m_ID) && __instance.m_Portrait != null)
                 {
                     __instance.m_Portrait.sprite = Plugin.PortraitService.GetPlaceholderSprite();
+                    Plugin.Telemetry?.RecordPortraitReplace("TalkingHead");
                 }
             }
             catch (Exception ex)

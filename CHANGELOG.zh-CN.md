@@ -4,6 +4,14 @@
 
 本项目的所有重要变更都会记录在此文件中。
 
+## [1.1.0] - 2026-12-23
+### 新增
+- 内置游戏内测试工具箱（`F8` 极简面板、`F9` 一键全敌视觉测试与恢复、`F10` 配置热重载、实时切换占位体形状）。
+- 实时脱敏计数面板（刷怪替换 / 视觉替换 / 头像替换）及视觉与头像替换的 `VerboseLogging` 日志输出。
+- 支持 `CustomTestVisualEnemyIds = *` 通配测试模式，无需猜测敌人 ID。
+### 修复
+- `Language = auto` 在 Unity 2017 Mono 下优先读取 `Application.systemLanguage`，中文系统自动启用 `zh-CN`。
+
 ## [1.0.0] - 2026-12-21
 ### 新增
 - 将 `FTKTargetEntityFilter` 迁移至标准化四层架构（`Core + Variants + Locales + Rules + Packaging`）。

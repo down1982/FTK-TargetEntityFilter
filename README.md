@@ -20,12 +20,13 @@ Built on the **Open Mod Collaboration & Bilingual Publishing Template**:
 2. **Option A — Vortex / Mod Organizer 2 (Recommended)**: Install `FTKTargetEntityFilter-v1.0.0-FOMOD.zip` and pick your preferred preset in the guided installer.
 3. **Option B — Manual Standalone**: Extract `FTKTargetEntityFilter-v1.0.0-Standalone.zip` directly into your *For The King* root folder.
 
-## Verification & Safe Testing
-1. Launch the game to the main menu and check `BepInEx/LogOutput.log` for `[FTK Target Entity Filter] ... loaded`.
-2. To test **without encountering any `TargetEntity`**:
-   - Open `BepInEx/config/com.eyelocal.ftk.targetentityfilter.cfg` (contains zero sensitive IDs).
-   - Set `CustomTestReplaceEnemyIds = skellyA,banditA` (to test spawn replacement) **or** `CustomTestVisualEnemyIds = banditA` (to test 3D geometric placeholder + 2D portrait replacement).
-   - Clear the test setting once verified.
+## Verification & 2-Step In-Game Testing (v1.1.0)
+No `.cfg` editing or game restarts required:
+1. Launch *For The King* and load any save (or start a new run).
+2. Press **`F8`** to open the compact test panel (or press **`F9`** directly) to toggle **All-Enemies Visual & Portrait Test** live, cycle placeholder shapes (`Capsule` / `Cube` / `Sphere` / `Cylinder`), and check live sanitized replacement counters.
+3. Press **`F9`** again to restore original visuals cleanly. Press **`F10`** after any `.cfg` edit to hot-reload.
+
+*(Advanced)* You can also set `CustomTestVisualEnemyIds = *` or `CustomTestReplaceEnemyIds = skellyA,banditA` in `BepInEx/config/com.eyelocal.ftk.targetentityfilter.cfg`.
 
 ## Building From Source
 ```powershell

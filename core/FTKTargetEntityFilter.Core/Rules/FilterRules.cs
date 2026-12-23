@@ -18,6 +18,7 @@ namespace FTKTargetEntityFilter.Core.Rules
         private readonly Dictionary<string, string> _manualReplacementMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, string> _sanitizedTags = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+        public bool VisualTestAllMode { get; set; }
         public int LoadedRulePackCount => _rulePacks.Count;
         public int SpawnReplaceRuleCount => _spawnReplaceIds.Count;
         public int VisualFilterRuleCount => _visualFilterIds.Count;
@@ -111,8 +112,14 @@ namespace FTKTargetEntityFilter.Core.Rules
                 _allProtectedIds.Add(id);
             }
 
+            VisualTestAllMode = false;
             foreach (var id in ParseCsv(_config.CustomTestVisualEnemyIds.Value))
             {
+                if (id == "*")
+                {
+                    VisualTestAllMode = true;
+                    continue;
+                }
                 _visualFilterIds.Add(id);
                 _allProtectedIds.Add(id);
             }
@@ -156,12 +163,14 @@ namespace FTKTargetEntityFilter.Core.Rules
         public bool ShouldFilterVisual(string enemyId)
         {
             if (!_config.Enabled.Value || string.IsNullOrEmpty(enemyId)) return false;
+            if (VisualTestAllMode) return true;
             return _visualFilterIds.Contains(enemyId.Trim());
         }
 
         public bool ShouldFilterVisual(FTK_enemyCombat.ID enemyEnumId)
         {
             if (!_config.Enabled.Value || enemyEnumId == FTK_enemyCombat.ID.None) return false;
+            if (VisualTestAllMode) return true;
             return _visualFilterIds.Contains(enemyEnumId.ToString());
         }
 

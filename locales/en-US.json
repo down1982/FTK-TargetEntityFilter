@@ -24,5 +24,20 @@
   "log.core.loaded": "{0} v{1} loaded. Locale={2}, Enabled={3}, RulePacks={4}, SpawnReplaceRules={5}, VisualSafetyRules={6}, AssetPrefixRules={7}, TalkingHeadRules={8}",
   "log.core.rulepack_missing": "No rule pack JSON files were found in '{0}'. Only custom test rules will be active.",
   "log.variant.spawn.loaded": "SpawnReplacement variant v{0} attached to Core. ActiveSpawnReplaceRules={1}.",
-  "log.variant.spawn.replaced": "[SpawnReplace] {0} -> {1}"
+  "log.variant.spawn.replaced": "[SpawnReplace] {0} -> {1}",
+  "log.test.hotkeys": "In-game test toolkit ready: [F8] Panel, [F9] Toggle All-Enemies Visual Test, [F10] Hot-Reload Config.",
+  "ui.test.title": "FTK Target Entity Filter — Test Panel [F8]",
+  "ui.test.rules_line": "RulePacks: {0} | SpawnRules: {1} | VisualRules: {2}",
+  "ui.test.counters_line": "Spawn: {0} | Visual: {1} | Portraits: {2}",
+  "ui.test.btn_all_on": "[F9] Visual Test ALL Enemies: OFF -> Turn ON",
+  "ui.test.btn_all_off": "[F9] Visual Test ALL Enemies: ON -> Restore",
+  "ui.test.btn_shape": "Cycle Placeholder Shape (Current: {0})",
+  "ui.test.btn_reload": "[F10] Reload Config & Refresh Scene",
+  "ui.test.btn_close": "Close [F8]",
+  "ui.test.events_header": "Recent Sanitized Events:",
+  "ui.test.events_empty": "No replacement events yet.",
+  "ui.test.toast_all_on": "Visual test ALL ON ({0} scene units refreshed)",
+  "ui.test.toast_all_off": "Visual test OFF ({0} scene units restored)",
+  "ui.test.toast_shape": "Placeholder shape -> {0} ({1} units refreshed)",
+  "ui.test.toast_reloaded": "Config reloaded ({0} scene units refreshed)"
 }

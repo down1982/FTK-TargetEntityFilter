@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using UnityEngine;
 
 namespace FTKTargetEntityFilter.Core.Localization
 {
@@ -66,6 +67,21 @@ namespace FTKTargetEntityFilter.Core.Localization
                     if (norm.StartsWith("en", StringComparison.OrdinalIgnoreCase)) return "en-US";
                     return norm;
                 }
+            }
+
+            try
+            {
+                SystemLanguage sysLang = Application.systemLanguage;
+                if (sysLang == SystemLanguage.Chinese ||
+                    sysLang == SystemLanguage.ChineseSimplified ||
+                    sysLang == SystemLanguage.ChineseTraditional)
+                {
+                    return "zh-CN";
+                }
+            }
+            catch
+            {
+                // Ignore Unity language probe errors during early init
             }
 
             try

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FTKTargetEntityFilter.Core.Config;
 using FTKTargetEntityFilter.Core.Interfaces;
 using FTKTargetEntityFilter.Core.Rules;
@@ -9,6 +10,11 @@ namespace FTKTargetEntityFilter.Core.Services
 {
     public sealed class FilteredPlaceholderMarker : MonoBehaviour
     {
+    }
+
+    public sealed class HiddenRendererTracker : MonoBehaviour
+    {
+        public readonly List<Renderer> DisabledRenderers = new List<Renderer>();
     }
 
     public sealed class VisualReplacementService : IVisualSafetyStrategy
@@ -25,12 +31,23 @@ namespace FTKTargetEntityFilter.Core.Services
             _rules = rules;
         }
 
+        public void InvalidateMaterialCache()
+        {
+            _cachedMaterial = null;
+        }
+
         public bool IsAvatarFiltered(CharacterEventListener avatar)
         {
             if (avatar == null || !_rules.IsEnabled) return false;
 
             try
             {
+                if (_rules.VisualTestAllMode &&
+                    (avatar.m_EnemyID != GridEditor.FTK_enemyCombat.ID.None || avatar.m_Dummy is EnemyDummy))
+                {
+                    return true;
+                }
+
                 if (_rules.ShouldFilterVisual(avatar.m_EnemyID)) return true;
 
                 EnemyDummy enemyDummy = avatar.m_Dummy as EnemyDummy;
@@ -63,7 +80,12 @@ namespace FTKTargetEntityFilter.Core.Services
             {
                 Bounds combinedBounds;
                 bool hasBounds = DisableOriginalVisuals(avatarRoot, out combinedBounds);
-                EnsurePlaceholderGeometry(avatarRoot, combinedBounds, hasBounds);
+                bool created = EnsurePlaceholderGeometry(avatarRoot, combinedBounds, hasBounds);
+                if (created)
+                {
+                    string ctx = (isOverworld ? "Overworld" : "Combat") + " (" + _config.Shape.Value + ")";
+                    Plugin.Telemetry?.RecordVisualReplace(ctx);
+                }
             }
             catch (Exception ex)
             {
@@ -93,10 +115,67 @@ namespace FTKTargetEntityFilter.Core.Services
             }
         }
 
+        public void RestoreOriginalVisuals(GameObject avatarRoot)
+        {
+            if (avatarRoot == null) return;
+
+            try
+            {
+                HiddenRendererTracker tracker = avatarRoot.GetComponent<HiddenRendererTracker>();
+                if (tracker != null)
+                {
+                    for (int i = 0; i < tracker.DisabledRenderers.Count; i++)
+                    {
+                        Renderer r = tracker.DisabledRenderers[i];
+                        if (r != null) r.enabled = true;
+                    }
+                    UnityEngine.Object.Destroy(tracker);
+                }
+
+                Transform existing = avatarRoot.transform.Find(PlaceholderObjectName);
+                if (existing != null)
+                {
+                    existing.name = PlaceholderObjectName + "_Removing";
+                    UnityEngine.Object.Destroy(existing.gameObject);
+                }
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log?.LogWarning("[VisualFilter] Exception while restoring visuals: " + ex.Message);
+            }
+        }
+
+        public void RebuildPlaceholder(GameObject avatarRoot, bool isOverworld)
+        {
+            if (avatarRoot == null) return;
+
+            try
+            {
+                Transform existing = avatarRoot.transform.Find(PlaceholderObjectName);
+                if (existing != null)
+                {
+                    existing.name = PlaceholderObjectName + "_Removing";
+                    UnityEngine.Object.Destroy(existing.gameObject);
+                }
+
+                ApplyVisualReplacement(avatarRoot, isOverworld);
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log?.LogWarning("[VisualFilter] Exception while rebuilding placeholder: " + ex.Message);
+            }
+        }
+
         private static bool DisableOriginalVisuals(GameObject root, out Bounds bounds)
         {
             bounds = new Bounds(root.transform.position, Vector3.zero);
             bool hasBounds = false;
+
+            HiddenRendererTracker tracker = root.GetComponent<HiddenRendererTracker>();
+            if (tracker == null)
+            {
+                tracker = root.AddComponent<HiddenRendererTracker>();
+            }
 
             Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < renderers.Length; i++)
@@ -121,7 +200,14 @@ namespace FTKTargetEntityFilter.Core.Services
                     }
                 }
 
-                r.enabled = false;
+                if (r.enabled)
+                {
+                    if (!tracker.DisabledRenderers.Contains(r))
+                    {
+                        tracker.DisabledRenderers.Add(r);
+                    }
+                    r.enabled = false;
+                }
             }
 
             ParticleSystem[] particles = root.GetComponentsInChildren<ParticleSystem>(true);
@@ -135,7 +221,7 @@ namespace FTKTargetEntityFilter.Core.Services
             return hasBounds;
         }
 
-        private void EnsurePlaceholderGeometry(GameObject avatarRoot, Bounds originalBounds, bool hasBounds)
+        private bool EnsurePlaceholderGeometry(GameObject avatarRoot, Bounds originalBounds, bool hasBounds)
         {
             Transform existing = avatarRoot.transform.Find(PlaceholderObjectName);
             GameObject placeholder;
@@ -150,7 +236,7 @@ namespace FTKTargetEntityFilter.Core.Services
                     existingRenderer.enabled = true;
                     existingRenderer.sharedMaterial = GetOrCreateMaterial();
                 }
-                return;
+                return false;
             }
 
             PrimitiveType primitiveType = ParsePrimitiveType(_config.Shape.Value);
@@ -203,6 +289,8 @@ namespace FTKTargetEntityFilter.Core.Services
                 renderer.receiveShadows = false;
                 renderer.enabled = true;
             }
+
+            return true;
         }
 
         private Material GetOrCreateMaterial()

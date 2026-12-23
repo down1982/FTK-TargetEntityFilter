@@ -4,6 +4,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-23
+### Added
+- Built-in in-game test toolkit (`F8` panel, `F9` one-key all-enemies visual test toggle + clean restore, `F10` config hot-reload, live placeholder shape cycling).
+- Live sanitized telemetry counters (`Spawn`, `Visual`, `Portraits`) and verbose logging for visual/portrait replacements.
+- Wildcard `CustomTestVisualEnemyIds = *` support for effortless testing without guessing enemy IDs.
+### Fixed
+- `Language = auto` now prioritizes `Application.systemLanguage` on Unity 2017 Mono so Chinese players get `zh-CN` automatically.
+
 ## [1.0.0] - 2026-12-21
 ### Added
 - Migrated `FTKTargetEntityFilter` to the standardized `Core + Variants + Locales + Rules + Packaging` architecture.
