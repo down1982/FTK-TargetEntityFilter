@@ -64,6 +64,10 @@ namespace FTKTargetEntityFilter.Core.Rules
                     _assetPrefixes.Add(pack.CoreAssetPrefixes[i]);
                 }
 
+                // Optional groups may remain in play, but must never be introduced as substitutes.
+                _allProtectedIds.UnionWith(pack.HybridEnemyIds);
+                _allProtectedIds.UnionWith(pack.ThemedHumanoidIds);
+
                 // Extended Group A (optional)
                 if (_config.IncludeHybridVariants.Value)
                 {
@@ -71,7 +75,6 @@ namespace FTKTargetEntityFilter.Core.Rules
                     {
                         string id = pack.HybridEnemyIds[i];
                         _visualFilterIds.Add(id);
-                        _allProtectedIds.Add(id);
                         if (_config.ReplaceExtendedGroupsInSpawnPools.Value)
                         {
                             _spawnReplaceIds.Add(id);
@@ -96,7 +99,6 @@ namespace FTKTargetEntityFilter.Core.Rules
                     {
                         string id = pack.ThemedHumanoidIds[i];
                         _visualFilterIds.Add(id);
-                        _allProtectedIds.Add(id);
                         if (_config.ReplaceExtendedGroupsInSpawnPools.Value)
                         {
                             _spawnReplaceIds.Add(id);

@@ -11,7 +11,7 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
     {
         public const string VariantGuid = "com.eyelocal.ftk.targetentityfilter.variant.spawnreplacement";
         public const string VariantName = "FTK Target Entity Filter - SpawnReplacement Variant";
-        public const string VariantVersion = "1.1.0";
+        public const string VariantVersion = "1.2.0";
 
         private Harmony _harmony;
 

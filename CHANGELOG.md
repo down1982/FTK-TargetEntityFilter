@@ -4,6 +4,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-26
+### Fixed
+- Replace overworld units after tile placement and before model generation. Terrain and realm checks also apply to mappings and fallbacks.
+- Select from the game pool by level, realm and tile. Optional groups stay out of replacement candidates even when their filtering is off.
+
 ## [1.1.0] - 2026-12-23
 ### Added
 - Built-in in-game test toolkit (`F8` panel, `F9` one-key all-enemies visual test toggle + clean restore, `F10` config hot-reload, live placeholder shape cycling).

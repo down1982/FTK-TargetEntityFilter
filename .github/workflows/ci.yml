@@ -16,3 +16,7 @@ jobs:
       - name: Run locale parity, XML, and sanitization verification
         shell: pwsh
         run: ./packaging/scripts/verify-locales.ps1
+
+      - name: Test overworld spawn selection
+        shell: pwsh
+        run: ./tests/verify-spawn-site.ps1

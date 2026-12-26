@@ -17,7 +17,7 @@ namespace FTKTargetEntityFilter.Core
     {
         public const string PluginGuid = "com.eyelocal.ftk.targetentityfilter";
         public const string PluginName = "FTK Target Entity Filter";
-        public const string PluginVersion = "1.1.0";
+        public const string PluginVersion = "1.2.0";
 
         public static ManualLogSource Log { get; private set; }
         public static ModConfig ModCfg { get; private set; }

@@ -11,16 +11,23 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
     {
         [HarmonyPostfix]
         [HarmonyPatch(typeof(EnemyManager), "_getRealmSpawnEnemy")]
-        private static void Postfix_GetRealmSpawnEnemy(ref FTK_enemyCombat.ID __result)
+        private static void Postfix_GetRealmSpawnEnemy(FTK_realm.ID _realm, HexLand.Type _t, bool _night,
+            ref FTK_enemyCombat.ID __result)
         {
-            TryReplaceEnum(ref __result, false);
+            ReplaceAtSite(ref __result, new SpawnSite(_t, _realm, _night));
         }
 
-        [HarmonyPostfix]
-        [HarmonyPatch(typeof(EnemyManager), "GetOverworldEnemyEncounter")]
-        private static void Postfix_GetOverworldEnemyEncounter(ref FTK_enemyCombat.ID __result)
+        private static void ReplaceAtSite(ref FTK_enemyCombat.ID id, SpawnSite site)
         {
-            TryReplaceEnum(ref __result, false);
+            var service = Plugin.SpawnStrategy as SpawnReplacementService;
+            if (service == null)
+            {
+                TryReplaceEnum(ref id, false);
+                return;
+            }
+
+            FTK_enemyCombat.ID replacement;
+            if (service.TryReplaceEnemyEnum(id, false, site, out replacement)) id = replacement;
         }
 
         [HarmonyPostfix]
@@ -39,8 +46,22 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
 
         [HarmonyPostfix]
         [HarmonyPatch(typeof(EnemyManager), "GetRandomEnemyEncounterForHexLand")]
-        private static void Postfix_GetRandomEnemyEncounterForHexLand(List<FTK_enemyCombat.ID> __result)
+        private static void Postfix_GetRandomEnemyEncounterForHexLand(MiniHexInfo _encounterPOI,
+            List<FTK_enemyCombat.ID> __result)
         {
+            if (__result == null) return;
+            if (_encounterPOI != null && !(_encounterPOI is MiniHexDungeon) &&
+                _encounterPOI.m_HexLand != null && _encounterPOI.m_HexLand.m_HexInfo != null)
+            {
+                var site = SpawnSite.FromTile(_encounterPOI.m_HexLand);
+                for (int i = 0; i < __result.Count; i++)
+                {
+                    var id = __result[i];
+                    ReplaceAtSite(ref id, site);
+                    __result[i] = id;
+                }
+                return;
+            }
             Plugin.SpawnStrategy?.SanitizeEnumList(__result, false);
         }
 
@@ -96,18 +117,14 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
             TryReplaceEnum(ref __result, false);
         }
 
+        // The base method binds the tile after ResolveInstantiationData. The derived
+        // Awake2 reads m_EnemyType immediately afterwards, before creating any art.
         [HarmonyPostfix]
-        [HarmonyPatch(typeof(MiniHexEnemy), "ResolveInstantiationData")]
-        private static void Postfix_MiniHexEnemy_ResolveInstantiationData(MiniHexEnemy __instance)
+        [HarmonyPatch(typeof(MiniHexInfo), "Awake2")]
+        private static void Postfix_MiniHexInfo_Awake2(MiniHexInfo __instance)
         {
-            RewriteMiniHexEnemy(__instance);
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(MiniHexEnemy), "Awake2")]
-        private static void Prefix_MiniHexEnemy_Awake2(MiniHexEnemy __instance)
-        {
-            RewriteMiniHexEnemy(__instance);
+            var enemy = __instance as MiniHexEnemy;
+            if (enemy != null) RewriteMiniHexEnemy(enemy);
         }
 
         [HarmonyPrefix]
@@ -187,26 +204,22 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
         {
             try
             {
-                if (instance == null || Plugin.SpawnStrategy == null) return;
+                var strategy = Plugin.SpawnStrategy;
+                if (instance == null || strategy == null || instance.m_HexLand == null ||
+                    instance.m_HexLand.m_HexInfo == null) return;
 
+                var service = strategy as SpawnReplacementService;
                 string replaced;
-                if (Plugin.SpawnStrategy.TryReplaceEnemyId(instance.m_EnemyType, true, out replaced))
-                {
-                    instance.m_EnemyType = replaced;
+                bool changed = service != null
+                    ? service.TryReplaceEnemyId(instance.m_EnemyType, true, SpawnSite.FromTile(instance.m_HexLand), out replaced)
+                    : strategy.TryReplaceEnemyId(instance.m_EnemyType, true, out replaced);
+                if (!changed) return;
 
-                    if (TableManager.Instance != null)
-                    {
-                        FTK_enemyCombatDB db = FTK_enemyCombatDB.GetDB();
-                        if (db != null)
-                        {
-                            FTK_enemyCombat entry = db.GetEntryByStringID(replaced);
-                            if (entry != null)
-                            {
-                                instance.m_EnemyCombat = entry;
-                            }
-                        }
-                    }
-                }
+                var db = FTK_enemyCombatDB.GetDB();
+                var entry = db == null ? null : db.GetEntryByStringID(replaced);
+                if (entry == null) return;
+                instance.m_EnemyType = replaced;
+                instance.m_EnemyCombat = entry;
             }
             catch (Exception ex)
             {

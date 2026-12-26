@@ -8,7 +8,7 @@ using GridEditor;
 
 namespace FTKTargetEntityFilter.Variant.SpawnReplacement
 {
-    public sealed class SpawnReplacementService : ISpawnReplacementStrategy
+    public sealed partial class SpawnReplacementService : ISpawnReplacementStrategy
     {
         private readonly ModConfig _config;
         private readonly FilterRules _rules;
@@ -28,13 +28,20 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
 
         public bool TryReplaceEnemyId(string originalId, bool deterministic, out string replacementId)
         {
+            return TryReplaceEnemyId(originalId, deterministic, null, out replacementId);
+        }
+
+        internal bool TryReplaceEnemyId(string originalId, bool deterministic, SpawnSite? site, out string replacementId)
+        {
             replacementId = originalId;
             try
             {
                 if (!_rules.ShouldReplaceInSpawnPool(originalId)) return false;
 
                 string cleanOrig = originalId.Trim();
-                string chosen = ResolveReplacementString(cleanOrig, deterministic);
+                string chosen = site.HasValue
+                    ? ChooseForSite(cleanOrig, deterministic, site.Value)
+                    : ResolveReplacementString(cleanOrig, deterministic);
                 if (string.IsNullOrEmpty(chosen) ||
                     string.Equals(chosen, cleanOrig, StringComparison.OrdinalIgnoreCase) ||
                     _rules.IsProtectedCandidate(chosen))
@@ -63,13 +70,18 @@ namespace FTKTargetEntityFilter.Variant.SpawnReplacement
 
         public bool TryReplaceEnemyEnum(FTK_enemyCombat.ID originalEnum, bool deterministic, out FTK_enemyCombat.ID replacementEnum)
         {
+            return TryReplaceEnemyEnum(originalEnum, deterministic, null, out replacementEnum);
+        }
+
+        internal bool TryReplaceEnemyEnum(FTK_enemyCombat.ID originalEnum, bool deterministic, SpawnSite? site, out FTK_enemyCombat.ID replacementEnum)
+        {
             replacementEnum = originalEnum;
             try
             {
                 if (!_rules.ShouldReplaceInSpawnPool(originalEnum)) return false;
 
                 string replacementStr;
-                if (!TryReplaceEnemyId(originalEnum.ToString(), deterministic, out replacementStr)) return false;
+                if (!TryReplaceEnemyId(originalEnum.ToString(), deterministic, site, out replacementStr)) return false;
 
                 FTK_enemyCombat.ID parsed = FTK_enemyCombat.GetEnum(replacementStr);
                 if (parsed == FTK_enemyCombat.ID.None) return false;
